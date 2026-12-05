@@ -23,7 +23,7 @@ func TestAgoraOutboundOpts_ProductionHost(t *testing.T) {
 }
 
 func TestAgoraOutboundOpts_NonProductionHostAllowsDirect(t *testing.T) {
-	pageURL, err := url.Parse("http://127.0.0.1:0/store/search")
+	pageURL, err := url.Parse("http://127.0.0.1:0/search")
 	require.NoError(t, err)
 
 	opts := agoraOutboundOpts(pageURL)

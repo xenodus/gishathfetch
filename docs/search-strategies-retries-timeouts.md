@@ -94,7 +94,7 @@ Shared `net/http` transport fallback for `DoOutboundGET` / `DoOutboundRoundTrip`
 
 | Store | Strategy | Per-attempt timeout | Proxy / transport order | Retries |
 |-------|----------|----------------------|-------------------------|---------|
-| Agora Hobby | HTML search page (`/store/search`) | 20s | **Direct → dedicated** (browser TLS via `SkipWebBotAuth` + `BROWSER_TLS_EMULATION_ENABLED`) | Transport fallback only |
+| Agora Hobby | HTML search page (`/search?cat=mtg&q=…`) | 20s | **Direct → dedicated** (browser TLS via `SkipWebBotAuth` + `BROWSER_TLS_EMULATION_ENABLED`) | Transport fallback only |
 | 5 Mana | **graphql** → **html** (Dawn `main-search` section) | 3s direct / 5s dedicated per path | **Direct → dedicated** | GraphQL 5xx is final; other GraphQL errors fall through to HTML. Transport fallback per path. |
 | Tefuda | **graphql** → **html** (Ride theme; MTG singles `product_type` filter) | 3s direct / 5s dedicated per path | **Direct → dedicated** | GraphQL 5xx is final; other GraphQL errors fall through to HTML. Transport fallback per path. |
 | MTG Asia | Base44 `InventoryItem` + `CardSet` APIs (`base44.app`) | 3s direct / 5s dedicated | **Direct → `DEDICATED_PROXY_1`** on 4xx or connection failure | Uses `DedicatedFallbackProxyURL` (not the per-store leased dedicated slot). Transport fallback only. |
