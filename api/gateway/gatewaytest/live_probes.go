@@ -18,15 +18,15 @@ import (
 func RequireAgoraSearchStructure(t *testing.T, ctx context.Context, baseURL, searchPath, category, query string) {
 	t.Helper()
 	probeURL := BuildURL("https", strings.TrimPrefix(strings.TrimPrefix(baseURL, "https://"), "http://"), searchPath, url.Values{
-		"category":    {category},
-		"searchfield": {query},
+		"cat": {category},
+		"q":   {query},
 	})
 	pageURL, err := url.Parse(probeURL)
 	require.NoError(t, err)
 	RequireHTMLStructure(t, ctx, HTMLProbe{
 		URL:              probeURL,
-		PrimarySelector:  "div#store_listingcontainer",
-		FallbackSelector: "div.store-item",
+		PrimarySelector:  "div.block-productlisting__items",
+		FallbackSelector: "div.product-item",
 		PageURL:          pageURL,
 		SkipDirect:       true,
 		SkipWebBotAuth:   true,
