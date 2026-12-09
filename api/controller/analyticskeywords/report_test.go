@@ -218,6 +218,45 @@ func TestValidateKeywords_FiltersInvalidAndMergesCanonicalNames(t *testing.T) {
 	}
 }
 
+func TestValidateKeywords_ExcludesBasicLandsAndBackfills(t *testing.T) {
+	originalVerifyFunc := verifyCardNameFunc
+	verifyCardNameFunc = func(_ context.Context, query string) (string, error) {
+		switch strings.ToLower(strings.TrimSpace(query)) {
+		case "island":
+			return "Island", nil
+		case "plains":
+			return "Plains", nil
+		case "forest":
+			return "Forest", nil
+		case "opt":
+			return "Opt", nil
+		case "lightning bolt":
+			return "Lightning Bolt", nil
+		default:
+			return "", nil
+		}
+	}
+	defer func() { verifyCardNameFunc = originalVerifyFunc }()
+
+	keywords, err := validateKeywords(context.Background(), []ga4.SearchTermCount{
+		{Term: "Island", Count: 100},
+		{Term: "Plains", Count: 90},
+		{Term: "Forest", Count: 80},
+		{Term: "Lightning Bolt", Count: 70},
+		{Term: "Opt", Count: 60},
+	}, 20)
+	if err != nil {
+		t.Fatalf("validate keywords: %v", err)
+	}
+
+	if len(keywords) != 2 {
+		t.Fatalf("expected 2 keywords after excluding basics, got %d: %+v", len(keywords), keywords)
+	}
+	if keywords[0].Term != "Lightning Bolt" || keywords[1].Term != "Opt" {
+		t.Fatalf("unexpected keywords: %+v", keywords)
+	}
+}
+
 func TestValidateKeywords_RespectsLimit(t *testing.T) {
 	originalVerifyFunc := verifyCardNameFunc
 	verifyCardNameFunc = func(_ context.Context, query string) (string, error) {
