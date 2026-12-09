@@ -11,8 +11,10 @@ import (
 )
 
 const (
-	TopKeywordLimit   = 20
-	ga4CandidateLimit = 20
+	TopKeywordLimit = 20
+	// ga4CandidateLimit is larger than TopKeywordLimit so basic lands can be skipped
+	// while still returning a full trending list.
+	ga4CandidateLimit = 50
 	periodLast24Hours = "last24Hours"
 	periodLast7Days   = "last7Days"
 	periodLast30Days  = "last30Days"
@@ -157,7 +159,7 @@ func validateKeywords(ctx context.Context, terms []ga4.SearchTermCount, limit in
 		if err != nil {
 			return nil, fmt.Errorf("verify %q: %w", term.Term, err)
 		}
-		if verifiedName == "" {
+		if verifiedName == "" || scryfall.IsBasicLandOracleName(verifiedName) {
 			continue
 		}
 		merged[verifiedName] += term.Count
