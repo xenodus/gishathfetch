@@ -66,6 +66,7 @@ Each store package (`api/gateway/{store}/search.go`) passes a **scrap variant** 
 | Hideyoshi | 2 | Yes | `bposacct-9.myshopify.com` | `https://hideyoshitcg.com` |
 | Mana Pro | 2 | Yes | `mana-pro-sg.myshopify.com` | `https://sg-manapro.com` |
 | MTG Asia | — | No (Base44) | `base44.app` (public InventoryItem API) | `https://mtg-asia.com` (`/card/{slug}/{id}` single pages) |
+| Sanctuary TCG | — | No (Base44) | `base44.app` (public `Listing` API) | `https://sanctuarytcg.online` (`/cards/{id}` single pages) |
 | One MTG | 2 | Yes | `one-mtg.myshopify.com` | `https://onemtg.com.sg` |
 
 ### HTML variant details
