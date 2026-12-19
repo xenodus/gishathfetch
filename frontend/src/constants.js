@@ -27,6 +27,7 @@ const ALL_LGS_OPTIONS = [
   "Mox & Lotus",
   "MTG Asia",
   "OneMtg",
+  "Sanctuary TCG",
   "Tefuda",
   "The TCG Marketplace",
 ];
@@ -167,6 +168,14 @@ export const LGS_MAP = [
     iframe:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.7930896678654!2d103.8493947744998!3d1.2989162986887468!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da19bb4a2bee83%3A0x28725aa3a3e2a51!2sMTG-Asia!5e0!3m2!1sen!2ssg!4v1703085334392!5m2!1sen!2ssg",
     website: "https://mtg-asia.com/",
+  },
+  {
+    id: "sanctuary-tcg-map",
+    name: "Sanctuary TCG",
+    address: "464 Crawford Lane, #02-01, Singapore 190464",
+    iframe:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.792!2d103.854!3d1.302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da19a0b8b8b8b9%3A0x0!2s464%20Crawford%20Ln%2C%20Singapore%20190464!5e0!3m2!1sen!2ssg!4v1782000000000!5m2!1sen!2ssg",
+    website: "https://sanctuarytcg.online/",
   },
   {
     id: "onemtg-map",
