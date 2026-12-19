@@ -170,20 +170,20 @@ export const LGS_MAP = [
     website: "https://mtg-asia.com/",
   },
   {
-    id: "sanctuary-tcg-map",
-    name: "Sanctuary TCG",
-    address: "464 Crawford Ln, #02-01, Singapore 190464",
-    iframe:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.788376!2d103.8508933!3d1.3027535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da1923330eaeb7%3A0x9c5f033683280c1b!2sSanctuary%20TCG!5e0!3m2!1sen!2ssg!4v1766166134000!5m2!1sen!2ssg",
-    website: "https://sanctuarytcg.online/",
-  },
-  {
     id: "onemtg-map",
     name: "One MTG",
     address: "100 Jln Sultan, #03-11 Sultan Plaza, Singapore 199001",
     iframe:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.7866900551694!2d103.85910407451628!3d1.3029641617257042!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da19180d91f3a1%3A0x75c807bf93d430a4!2sOne%20MTG!5e0!3m2!1sen!2ssg!4v1702821425238!5m2!1sen!2ssg",
     website: "https://onemtg.com.sg/",
+  },
+  {
+    id: "sanctuary-tcg-map",
+    name: "Sanctuary TCG",
+    address: "464 Crawford Ln, #02-01, Singapore 190464",
+    iframe:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.788376!2d103.8508933!3d1.3027535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da1923330eaeb7%3A0x9c5f033683280c1b!2sSanctuary%20TCG!5e0!3m2!1sen!2ssg!4v1766166134000!5m2!1sen!2ssg",
+    website: "https://sanctuarytcg.online/",
   },
   {
     id: "tefuda-map",
