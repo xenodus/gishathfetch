@@ -25,6 +25,7 @@ import (
 	"mtg-price-checker-sg/gateway/moxandlotus"
 	"mtg-price-checker-sg/gateway/mtgasia"
 	"mtg-price-checker-sg/gateway/onemtg"
+	"mtg-price-checker-sg/gateway/sanctuarytcg"
 	"mtg-price-checker-sg/gateway/tcgmarketplace"
 	"mtg-price-checker-sg/gateway/tefuda"
 	"mtg-price-checker-sg/gateway/util"
@@ -94,6 +95,7 @@ var shopRegistry = []shopSpec{
 	{name: moxandlotus.StoreName, newLGS: moxandlotus.NewLGS},
 	{name: mtgasia.StoreName, newLGS: mtgasia.NewLGS},
 	{name: onemtg.StoreName, newLGS: onemtg.NewLGS, isBinderpos: true},
+	{name: sanctuarytcg.StoreName, newLGS: sanctuarytcg.NewLGS},
 	{name: tcgmarketplace.StoreName, newLGS: tcgmarketplace.NewLGS},
 	{name: tefuda.StoreName, newLGS: tefuda.NewLGS},
 }
