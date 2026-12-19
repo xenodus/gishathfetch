@@ -172,9 +172,10 @@ export const LGS_MAP = [
   {
     id: "sanctuary-tcg-map",
     name: "Sanctuary TCG",
-    address: "464 Crawford Lane, #02-01, Singapore 190464",
+    address: "464 Crawford Ln, #02-01, Singapore 190464",
+    mapsUrl: "https://maps.app.goo.gl/J7dKvRZ79repmAi66",
     iframe:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.792!2d103.854!3d1.302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da19a0b8b8b8b9%3A0x0!2s464%20Crawford%20Ln%2C%20Singapore%20190464!5e0!3m2!1sen!2ssg!4v1782000000000!5m2!1sen!2ssg",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.788376!2d103.8508933!3d1.3027535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da1923330eaeb7%3A0x9c5f033683280c1b!2sSanctuary%20TCG!5e0!3m2!1sen!2ssg!4v1766166134000!5m2!1sen!2ssg",
     website: "https://sanctuarytcg.online/",
   },
   {

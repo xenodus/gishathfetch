@@ -40,6 +40,13 @@ const Modals = ({
             <div id={shop.id} key={i} className="mb-4 map-item">
               <h5>{shop.name}</h5>
               <div className="mb-2">{shop.address}</div>
+              {shop.mapsUrl ? (
+                <div className="mb-2">
+                  <a href={shop.mapsUrl} target="_blank" rel="noreferrer">
+                    Google Maps
+                  </a>
+                </div>
+              ) : null}
               <div className="mb-2">
                 <a href={shop.website} target="_blank" rel="noreferrer">
                   {shop.website}
