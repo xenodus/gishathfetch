@@ -43,7 +43,6 @@ func Test_parseCollectionRow_pricedListing(t *testing.T) {
 		Finish:     "Foil",
 		Condition:  "Near Mint",
 		ScryfallID: "e675f7e2-5c9f-4912-8fdd-daaeda284a3d",
-		OwnerName:  "Xuan",
 	}, "https://ihavelah.dedenki.com/findcards?q=Sol+Ring&exact=1")
 	require.True(t, ok)
 	require.Equal(t, "Sol Ring (Fallout)", card.Name)
@@ -51,7 +50,7 @@ func Test_parseCollectionRow_pricedListing(t *testing.T) {
 	require.True(t, card.IsFoil)
 	require.Equal(t, "Near Mint", card.Quality)
 	require.Equal(t, StoreName, card.Source)
-	require.Equal(t, []string{"Seller: Xuan"}, card.ExtraInfo)
+	require.Empty(t, card.ExtraInfo)
 	require.Contains(t, card.Img, "cards.scryfall.io")
 }
 
@@ -67,7 +66,7 @@ func Test_parseCollectionsResponse_fixture(t *testing.T) {
 	  "rows": [
 	    {"name":"Sol Ring","setName":"Fallout","quantity":1,"status":"sale","price":null,"finish":"Foil"},
 	    {"name":"Sol Ring","setName":"Commander Masters","quantity":1,"status":"sale","price":12.5,"finish":"Nonfoil",
-	     "condition":"Near Mint","scryfallId":"e675f7e2-5c9f-4912-8fdd-daaeda284a3d","ownerName":"Ada"}
+	     "condition":"Near Mint","scryfallId":"e675f7e2-5c9f-4912-8fdd-daaeda284a3d"}
 	  ]
 	}`
 	var payload collectionsResponse

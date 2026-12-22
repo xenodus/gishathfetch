@@ -39,8 +39,7 @@ type collectionRow struct {
 	Quantity   int      `json:"quantity"`
 	Price      *float64 `json:"price"`
 	Status     string   `json:"status"`
-	ScryfallID string   `json:"scryfallId"`
-	OwnerName  string   `json:"ownerName"`
+	ScryfallID string `json:"scryfallId"`
 }
 
 func NewLGS() gateway.LGS {
@@ -169,21 +168,15 @@ func parseCollectionRow(row collectionRow, listingURL string) (gateway.Card, boo
 		return gateway.Card{}, false // pragma: allowlist secret
 	}
 
-	var extraInfo []string
-	if owner := strings.TrimSpace(row.OwnerName); owner != "" {
-		extraInfo = append(extraInfo, "Seller: "+owner)
-	}
-
 	return gateway.Card{
-		Name:      name,
-		Url:       listingURL,
-		Img:       img,
-		Price:     *row.Price,
-		InStock:   true,
-		IsFoil:    strings.EqualFold(strings.TrimSpace(row.Finish), "Foil"),
-		Source:    StoreName,
-		Quality:   util.MapQuality(row.Condition),
-		ExtraInfo: extraInfo,
+		Name:    name,
+		Url:     listingURL,
+		Img:     img,
+		Price:   *row.Price,
+		InStock: true,
+		IsFoil:  strings.EqualFold(strings.TrimSpace(row.Finish), "Foil"),
+		Source:  StoreName,
+		Quality: util.MapQuality(row.Condition),
 	}, true
 }
 
