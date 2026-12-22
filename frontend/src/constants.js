@@ -23,6 +23,7 @@ const ALL_LGS_OPTIONS = [
   "Grey Ogre Games",
   "Hideout",
   "Hideyoshi",
+  "IHaveLah",
   "Mana Pro",
   "Mox & Lotus",
   "MTG Asia",

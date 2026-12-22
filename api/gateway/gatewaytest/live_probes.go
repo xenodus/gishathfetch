@@ -4,11 +4,14 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
+	"net/http"
 	"net/url"
 	"os"
 	"strings"
 	"testing"
 
+	"mtg-price-checker-sg/gateway"
 	"mtg-price-checker-sg/pkg/config"
 
 	"github.com/stretchr/testify/require"
@@ -97,6 +100,44 @@ func RequireDuellersPointSearchStructure(t *testing.T, ctx context.Context, base
 			return nil
 		},
 	})
+}
+
+// RequireIHaveLahCollectionsStructure verifies the IHaveLah collections API response shape.
+func RequireIHaveLahCollectionsStructure(t *testing.T, ctx context.Context, baseURL, query string) {
+	t.Helper()
+	host := strings.TrimPrefix(strings.TrimPrefix(baseURL, "https://"), "http://")
+	probeURL := BuildURL("https", host, "/api/collections", url.Values{
+		"limit": {"48"},
+		"page":  {"1"},
+		"count": {"0"},
+		"seek":  {"1"},
+		"q":     {query},
+		"exact": {"1"},
+		"sort":  {"recent"},
+	})
+	pageURL, err := url.Parse(strings.TrimRight(baseURL, "/") + "/findcards?q=" + url.QueryEscape(query) + "&exact=1")
+	require.NoError(t, err)
+
+	resp, err := gateway.DoOutboundGET(ctx, probeURL, gateway.OutboundRequestOptions{
+		Style:          gateway.OutboundStyleJSON,
+		PageURL:        pageURL,
+		Accept:         "application/json",
+		SkipWebBotAuth: true,
+		SkipDirect:     true,
+	}, config.DedicatedSearchAttemptTimeout)
+	require.NoError(t, err)
+	defer resp.Body.Close()
+	require.True(t, resp.StatusCode >= http.StatusOK && resp.StatusCode < http.StatusMultipleChoices,
+		"expected success status from %s, got %s", probeURL, resp.Status)
+
+	body, err := io.ReadAll(resp.Body)
+	require.NoError(t, err)
+
+	var payload struct {
+		Rows []json.RawMessage `json:"rows"`
+	}
+	require.NoError(t, json.Unmarshal(body, &payload))
+	require.NotNil(t, payload.Rows, "expected rows array from %s", probeURL)
 }
 
 // RequireMoxAndLotusAPIStructure verifies the Mox & Lotus products API response shape.
