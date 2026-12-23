@@ -143,7 +143,7 @@ func searchShops(ctx context.Context, input SearchInput, shopNameToLGSMap map[st
 	return inStockCards, buildStoreErrors(siteErrors), buildStoreStats(shopDurations, inStockCards), nil
 }
 
-const maxConcurrentStoreSearches = 5
+const maxConcurrentStoreSearches = 11
 
 type shopSearchJob struct {
 	name string
