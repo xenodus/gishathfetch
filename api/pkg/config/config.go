@@ -130,6 +130,14 @@ const (
 	CardsCentralKeyHeader = "x-gishath-key"
 	// APITelegramBotTokenEnv authorizes GET /telegram/search for the Telegram bot service.
 	APITelegramBotTokenEnv = "API_TELEGRAM_BOT_TOKEN"
+	// ShopeeAffiliateAppIDEnv is the Shopee Affiliate Open API App ID (Singapore portal).
+	ShopeeAffiliateAppIDEnv = "SHOPEE_AFFILIATE_APP_ID"
+	// ShopeeAffiliateSecretEnv is the Shopee Affiliate Open API secret.
+	ShopeeAffiliateSecretEnv = "SHOPEE_AFFILIATE_SECRET"
+	// ShopeeAffiliateGraphQLEndpointEnv overrides the GraphQL endpoint (default Singapore).
+	ShopeeAffiliateGraphQLEndpointEnv = "SHOPEE_AFFILIATE_GRAPHQL_URL"
+	// DefaultShopeeAffiliateGraphQLEndpoint is the Singapore Shopee Affiliate Open API host.
+	DefaultShopeeAffiliateGraphQLEndpoint = "https://open-api.affiliate.shopee.sg/graphql"
 )
 
 // UseLeasedDedicatedProxy enables exclusive per-request leases from the dedicated proxy pool.
@@ -297,6 +305,29 @@ func APINoticeMessage() string {
 // APITelegramBotToken returns the bearer token required for /telegram/search.
 func APITelegramBotToken() string {
 	return strings.TrimSpace(os.Getenv(APITelegramBotTokenEnv))
+}
+
+// ShopeeAffiliateAppID returns the Shopee Affiliate Open API App ID when configured.
+func ShopeeAffiliateAppID() string {
+	return strings.TrimSpace(os.Getenv(ShopeeAffiliateAppIDEnv))
+}
+
+// ShopeeAffiliateSecret returns the Shopee Affiliate Open API secret when configured.
+func ShopeeAffiliateSecret() string {
+	return strings.TrimSpace(os.Getenv(ShopeeAffiliateSecretEnv))
+}
+
+// ShopeeAffiliateGraphQLEndpoint returns the GraphQL URL for the affiliate Open API.
+func ShopeeAffiliateGraphQLEndpoint() string {
+	if endpoint := strings.TrimSpace(os.Getenv(ShopeeAffiliateGraphQLEndpointEnv)); endpoint != "" {
+		return endpoint
+	}
+	return DefaultShopeeAffiliateGraphQLEndpoint
+}
+
+// ShopeeAffiliateConfigured reports whether server-side Shopee Affiliate calls are enabled.
+func ShopeeAffiliateConfigured() bool {
+	return ShopeeAffiliateAppID() != "" && ShopeeAffiliateSecret() != ""
 }
 
 // GA4MeasurementID returns the GA4 web measurement ID for Measurement Protocol events.
