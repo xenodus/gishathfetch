@@ -143,7 +143,9 @@ func searchShops(ctx context.Context, input SearchInput, shopNameToLGSMap map[st
 	return inStockCards, buildStoreErrors(siteErrors), buildStoreStats(shopDurations, inStockCards), nil
 }
 
-const maxConcurrentStoreSearches = 11
+// maxConcurrentStoreSearches caps in-flight store goroutines. Keep at least
+// len(shopRegistry) so a full-store search does not queue behind itself.
+const maxConcurrentStoreSearches = 20
 
 type shopSearchJob struct {
 	name string

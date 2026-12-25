@@ -1220,7 +1220,7 @@ func TestFetchCardsConcurrently_LimitsConcurrentWorkers(t *testing.T) {
 		t.Setenv(fmt.Sprintf("DEDICATED_PROXY_%d", i), "")
 	}
 
-	const shopCount = 15
+	const shopCount = 25
 	started := make(chan struct{}, shopCount)
 	release := make(chan struct{})
 	var inFlight atomic.Int32
